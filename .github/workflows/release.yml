@@ -2,8 +2,10 @@ name: release
 on:
   push:
     tags: ['v[0-9]+.[0-9]+.[0-9]+']
+
 permissions:
-  contents: write
+  contents: read
+
 jobs:
   build-release:
     strategy:
@@ -46,6 +48,8 @@ jobs:
           name: extension
           path: extension.tar.br
   publish-release:
+    permissions:
+      contents: write
     needs: build-release
     runs-on: ubuntu-24.04
     steps:
