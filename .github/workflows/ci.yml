@@ -2,10 +2,10 @@ name: CI
 on:
   push:
     branches: [main]
+
 permissions:
   contents: read
-  pages: write
-  id-token: write
+
 jobs:
   ci:
     strategy:
@@ -80,6 +80,10 @@ jobs:
           name: extension
           path: extension.tar.br
   deploy:
+    permissions:
+      contents: read
+      id-token: write
+      pages: write
     needs: ci
     runs-on: ubuntu-24.04
     environment:
